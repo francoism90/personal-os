@@ -1,5 +1,5 @@
 modules:
-  # Core-only overlay (files/core/), kept apart from files/system so desktop images don't get it.
+  # uCore overlay (files/core/), applied after files/system, so a file here replaces its files/system copy.
   # Loads the ZFS kmod at boot: uCore ships it prebuilt and signed, but does not auto-load it.
   # Units are enabled by vendor symlinks in files/core/usr/lib/systemd/system/*.wants/ instead of a
   # systemd module, so a stale or rebased /etc can't drop them; mask a unit on the host to turn it off:
@@ -12,6 +12,8 @@ modules:
   #   (sudo tailscale up ...) stays a one-time host step; its flags persist in tailscaled's state.
   # Tailscale exit node/subnet router support: IP forwarding in usr/lib/sysctl.d/90-personal-os.conf
   # and UDP GRO forwarding on physical NICs via usr/lib/NetworkManager/dispatcher.d/50-tailscale-udp-gro.
+  # usr/lib/systemd/system.conf.d/90-personal-os.conf arms the hardware watchdog (RuntimeWatchdogSec), so a
+  # hung server resets itself.
   - type: files
     files:
       - source: core
@@ -22,8 +24,7 @@ modules:
   # cockpit.service (auto-updated by podman-auto-update). Installing the cockpit/cockpit-ws RPM would
   # overwrite that unit; cockpit-ostree doesn't understand container-native/bootc deployments
   # (ublue-os/ucore#196).
-  # fish, fastfetch, htop and rsync: Aurora ships them, uCore may not. gh, chezmoi (and starship below) are
-  # uCore-only; on Aurora they come from Homebrew instead.
+  # CLI tools uCore doesn't ship (or may not; installing one it already has is a no-op).
   - type: dnf
     install:
       packages:

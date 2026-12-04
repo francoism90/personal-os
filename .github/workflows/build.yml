@@ -26,10 +26,7 @@ jobs:
       fail-fast: false # stop GH from cancelling all matrix builds if one fails
       matrix:
         recipe:
-          - recipe-aurora-nvidia-open.yml
           - recipe-ucore.yml
-          # - recipe-cosmic-nvidia-open.yml
-          # - recipe-cosmic-nightly-nvidia-open.yml
     steps:
       # the build is fully handled by the reusable github action
       - name: Build Custom Image

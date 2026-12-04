@@ -1,6 +1,6 @@
 ---
 name: bluebuild-new-recipe
-description: Scaffold a new BlueBuild image in this repo (new recipes/recipe-*.yml, base fragment if needed, and CI matrix entry). Use whenever the user wants to add a new image variant (e.g. a new desktop environment or base image combination) to this recipe repository.
+description: Scaffold a new BlueBuild image in this repo (new recipes/recipe-*.yml, base fragment if needed, and CI matrix entry). Use whenever the user wants to add a new image variant (e.g. a new base image) to this recipe repository.
 ---
 
 # Adding a new BlueBuild image
@@ -11,8 +11,8 @@ mistake (see `CLAUDE.md`'s "Adding a new image" section).
 
 ## Steps
 
-1. **Pick the base image** — find the right `ghcr.io/blue-build/base-images/...` image for the desired
-   Fedora Atomic variant (e.g. `fedora-kinoite`, `fedora-cosmic-nvidia-open`). Check
+1. **Pick the base image** — e.g. a `ghcr.io/ublue-os/...` image (like the existing `ucore`) or a
+   `ghcr.io/blue-build/base-images/...` one. Check https://github.com/orgs/ublue-os/packages and
    https://github.com/orgs/blue-build/packages if unsure what's available.
 
 2. **Create `recipes/recipe-<name>.yml`**, following the existing recipes as a template:
@@ -21,18 +21,17 @@ mistake (see `CLAUDE.md`'s "Adding a new image" section).
    # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
    name: <name>
    description: <short description>
-   base-image: ghcr.io/blue-build/base-images/<base-image>
+   base-image: <base-image>
    image-version: latest
    modules:
      - from-file: base/common.yml
-     - from-file: base/desktop.yml
-     - from-file: base/<desktop-environment>.yml   # only if one exists/is needed
+     - from-file: base/<name>.yml   # image-specific fragment, like core.yml for ucore
    ```
-   Compose the `modules:` list from `recipes/base/*.yml` fragments, matching how the existing recipes reuse
-   `common.yml` (universal), `desktop.yml` (DE-agnostic desktop tweaks), and a DE-specific fragment
-   (`kde.yml`, `cosmic.yml`) — don't inline modules that belong in a shared fragment.
+   Compose the `modules:` list from `recipes/base/*.yml` fragments: `common.yml` (base-agnostic) plus an
+   image-specific one — don't inline modules that belong in a shared fragment. Check that `common.yml` and
+   the `files/system` overlay still fit the new base (they were written for uCore).
 
-3. **If the desktop environment has no fragment yet**, create `recipes/base/<de>.yml` as a bare `modules:`
+3. **If the image needs its own fragment**, create `recipes/base/<de>.yml` as a bare `modules:`
    list (not a standalone recipe — no `name`/`base-image`/etc.), and reference it via `from-file:` from the
    new recipe.
 
