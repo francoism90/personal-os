@@ -12,6 +12,8 @@ modules:
   #   (sudo tailscale up ...) stays a one-time host step; its flags persist in tailscaled's state.
   # Tailscale exit node/subnet router support: IP forwarding in usr/lib/sysctl.d/90-personal-os.conf
   # and UDP GRO forwarding on physical NICs via usr/lib/NetworkManager/dispatcher.d/50-tailscale-udp-gro.
+  # usr/lib/systemd/system.conf.d/90-personal-os.conf arms the hardware watchdog (RuntimeWatchdogSec), so a
+  # hung server resets itself.
   - type: files
     files:
       - source: core

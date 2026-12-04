@@ -75,7 +75,7 @@ needs its own tweaks, add a fragment under `recipes/base/` and reference it via 
     it), `usr/lib/modprobe.d/50-no-wifi.conf` (blocks `iwlwifi`; the server is wired-only),
     `usr/lib/sysctl.d/90-personal-os.conf` (server-tuned, incl. IP forwarding for the Tailscale exit node/subnet router and
     `kernel.sysrq = 1` for REISUB from an attached keyboard), `usr/lib/udev/rules.d/69-hdd.rules`
-    (hdparm APM/spindown for HDDs, and `none` instead of Fedora's `bfq` for SATA HDDs, which are the ZFS disks), `usr/lib/NetworkManager/dispatcher.d/50-tailscale-udp-gro` (UDP GRO forwarding on physical NICs, for Tailscale throughput), `zfs-unlock.service` (runs `zfs load-key -a` before `zfs-mount.service`; OpenZFS ships no key-loading
+    (hdparm APM/spindown for HDDs, and `none` instead of Fedora's `bfq` for SATA HDDs, which are the ZFS disks), `usr/lib/NetworkManager/dispatcher.d/50-tailscale-udp-gro` (UDP GRO forwarding on physical NICs, for Tailscale throughput), `usr/lib/systemd/system.conf.d/90-personal-os.conf` (`RuntimeWatchdogSec=1min`: arms the board's `sp5100_tco` hardware watchdog so a hung server resets itself; the NMI lockup detector is left on, tuned's `powersave` profile already turns it off overnight), `zfs-unlock.service` (runs `zfs load-key -a` before `zfs-mount.service`; OpenZFS ships no key-loading
     unit of its own) plus the per-pool `zfs-unlock@<pool>.service` (`load-key -r <pool>`, shipped but not
     enabled; use one or the other) and the `power-profile@*` service/timers that switch tuned profiles by
     time of day. Those units live under `files/core/usr/lib/systemd/system/` (vendor location, so a local
