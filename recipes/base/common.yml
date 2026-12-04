@@ -4,10 +4,8 @@ modules:
       - source: system
         destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
 
-  # Packages neither base ships. Aurora and uCore both already have lm_sensors, rclone and tmux; the rest
-  # lives in the image's own fragment: core.yml (fish, fastfetch, htop, rsync, gh, starship).
-  # (Aurora gets rsync from its Fedora KDE base.)
-  # On Aurora, get gh and starship from Homebrew: `brew install gh starship`.
+  # Packages the base doesn't ship. uCore already has lm_sensors, rclone and tmux; the CLI tools
+  # (fish, fastfetch, htop, rsync, gh, chezmoi, starship) are in core.yml.
   - type: dnf
     install:
       packages:
