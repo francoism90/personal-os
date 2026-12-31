@@ -1,6 +1,6 @@
 name: check-base-images
 # Rebuild soon after a base image changes, instead of waiting for the daily build in build.yml.
-# Base tags like uCore's `testing` aren't published at a fixed time, so no fixed cron lines up with
+# Base tags like uCore's `stable` aren't published at a fixed time, so no fixed cron lines up with
 # them. Each image we publish records the digest it was built from in the
 # `org.opencontainers.image.base.digest` label; when a base's current digest differs, build.yml is dispatched.
 on:
