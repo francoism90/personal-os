@@ -31,7 +31,7 @@ treat it as leaked: rotate it, don't just delete the commit.
 - There is no local build, lint, or test command in this repo. Recipe YAML is validated by BlueBuild
   itself at build time.
 - Builds run via `.github/workflows/build.yml`, using the reusable `blue-build/github-action`, matrixed
-  over `recipes/recipe-*.yml` (currently only `recipe-ucore.yml`, based on `ghcr.io/ublue-os/ucore:testing`). Triggers: push (except docs-only changes), pull_request, a daily
+  over `recipes/recipe-*.yml` (currently only `recipe-ucore.yml`, based on `ghcr.io/ublue-os/ucore:stable`). Triggers: push (except docs-only changes), pull_request, a daily
   06:00 UTC schedule, and manual `workflow_dispatch`. `.github/workflows/check-base-images.yml` also runs every
   2 hours: it compares each built recipe's base image digest with the `org.opencontainers.image.base.digest` label
   on our published `:latest` and dispatches `build.yml` when they differ (base tags aren't published at a fixed
